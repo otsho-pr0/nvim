@@ -445,19 +445,24 @@ return
 			cmake_use_preset = true,
 			cmake_regenerate_on_save = true,
 			cmake_generate_options = { "-G Ninja", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
+			cmake_build_options = { "-j", "--parallel" },
 			cmake_build_directory = "build/${variant:buildType}",
-			cmake_dap_configuration = {
+			cmake_dap_configuration =
+			{
 				name = "cpp",
 				type = "cppdbg",
 				request = "launch",
 				stopOnEntry = false,
 				runInTerminal = true,
 				console = "integratedTerminal"
+			},
+			cmake_runner =
+			{
+				name = "toggleterm"
 			}
 		}
 	},
 	{
-
 		"chrisgrieser/nvim-origami",
 		event = "VeryLazy",
 		opts = {},
@@ -465,20 +470,5 @@ return
 			vim.opt.foldlevel = 99
 			vim.opt.foldlevelstart = 99
 		end
-	},
-	{
-		"lewis6991/gitsigns.nvim",
-		event = { "BufReadPre", "BufNewFile" },
-		opts = {},
-		keys =
-		{
-			{ "]h", "<cmd>Gitsigns nav_hunk next<CR>" },
-			{ "[h", "<cmd>Gitsigns nav_hunk prev<CR>" },
-			{ "<leader>ghp", "<cmd>Gitsigns preview_hunk<CR>" },
-			{ "<leader>ghs", "<cmd>Gitsigns stage_hunk<CR>" },
-			{ "<leader>ghu", "<cmd>Gitsigns undo_stage_hunk<CR>" },
-			{ "<leader>gbs", "<cmd>Gitsigns stage_buffer<CR>" },
-			{ "<leader>gbr", "<cmd>Gitsigns reset_buffer<CR>" }
-		}
 	}
 }
