@@ -1,4 +1,5 @@
 require("config.lazy")
-require("config.vim")
+require("config.options")
+require("config.autocmds")
 require("config.lspconfig")
 require("mappings")

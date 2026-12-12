@@ -1,13 +1,11 @@
-return
-{
+return {
 	{
 		"catppuccin/nvim",
 		lazy = false,
 		priority=1000,
 		name = "catppuccin",
 		config = function()
-			require("catppuccin").setup
-			{
+			require("catppuccin").setup {
 				flavour = "mocha",
 				styles = {
 					conditionals = {},
@@ -30,22 +28,20 @@ return
 		priority = 1000,
 		lazy = false,
 		---@type snacks.Config
-		opts =
-		{
+		opts = {
 			bigfile = { enabled = true },
 			dashboard = { enabled = true },
 			explorer = { enabled = true },
-			indent = { enabled = false },
+			-- indent = { enabled = false },
 			input = { enabled = true },
 			picker = { enabled = true },
 			notifier = { enabled = true },
 			quickfile = { enabled = true },
 			scope = { enabled = true },
-			statuscolumn = { enabled = true },
+			-- statuscolumn = { enabled = true },
 			words = { enabled = true }
 		},
-		keys =
-		{
+		keys = {
 			{ "<leader><space>", function() Snacks.picker.smart() end, desc = "Smart Find Files" },
 			{ "<leader>,", function() Snacks.picker.buffers() end, desc = "Buffers" },
 			{ "<leader>/", function() Snacks.picker.grep() end, desc = "Grep" },
@@ -189,6 +185,13 @@ return
 		opts = {}
 	},
 	{
+		"abecodes/tabout.nvim",
+		event = 'InsertCharPre',
+		priority = 1000,
+		lazy = false,
+		opts = true
+	},
+	{
 		"saghen/blink.cmp",
 
 		version = "1.*",
@@ -196,8 +199,7 @@ return
 		---@module "blink.cmp"
 		---@type blink.cmp.Config
 		opts = {
-			keymap =
-			{
+			keymap = {
 				preset = "default",
 				["<Tab>"] = { "accept", "fallback" },
 				["<C-k>"] = { "select_prev", "fallback" },
@@ -207,14 +209,12 @@ return
 
 			appearance = { nerd_font_variant = "normal" },
 
-			completion =
-			{
+			completion = {
 				documentation = { auto_show = true },
 				ghost_text = { enabled = true }
 			},
 
-			sources =
-			{
+			sources = {
 				default = { "lsp", "path", "buffer" },
 			},
 
@@ -381,8 +381,7 @@ return
 		branch = "main",
 		event = { "BufReadPre", "BufNewFile" },
 		config = function ()
-			require	"nvim-treesitter.config".setup
-			{
+			require	"nvim-treesitter.config".setup {
 				highlight = { enable = true, additional_vim_regex_highlighting = false },
 				indent = { enable = true },
 			}
@@ -429,8 +428,7 @@ return
 	},
 	{
 		"Civitasv/cmake-tools.nvim",
-		keys =
-		{
+		keys = {
 			{ "<leader>cb", "<cmd>CMakeBuild<CR>" },
 			{ "<leader>cg", "<cmd>CMakeGenerate<CR>" },
 			{ "<leader>csbty", "<cmd>CMakeSelectBuildType<CR>" },
@@ -440,15 +438,13 @@ return
 			{ "<leader>cr", "<cmd>CMakeRun<CR>" },
 			{ "<leader>cd", "<cmd>CMakeDebug<CR>" },
 		},
-		opts =
-		{
+		opts = {
 			cmake_use_preset = true,
 			cmake_regenerate_on_save = true,
 			cmake_generate_options = { "-G Ninja", "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON" },
 			cmake_build_options = { "-j", "--parallel" },
 			cmake_build_directory = "build/${variant:buildType}",
-			cmake_dap_configuration =
-			{
+			cmake_dap_configuration = {
 				name = "cpp",
 				type = "cppdbg",
 				request = "launch",
@@ -456,8 +452,7 @@ return
 				runInTerminal = true,
 				console = "integratedTerminal"
 			},
-			cmake_runner =
-			{
+			cmake_runner = {
 				name = "toggleterm"
 			}
 		}
@@ -470,5 +465,9 @@ return
 			vim.opt.foldlevel = 99
 			vim.opt.foldlevelstart = 99
 		end
+	},
+	{
+		"lewis6991/gitsigns.nvim",
+		opts = {}
 	}
 }
