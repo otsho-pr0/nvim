@@ -14,10 +14,10 @@ vim.keymap.set("i", "<C-c>", "<Esc>")
 
 vim.keymap.set("n", "<Esc>", "<cmd>noh<CR>")
 
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Go to the left window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Go to the right window" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Go to the down window" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Go to the up window" })
+vim.keymap.set("n", "<M-h>", "<C-w>h", { desc = "Go to the left window" })
+vim.keymap.set("n", "<M-l>", "<C-w>l", { desc = "Go to the right window" })
+vim.keymap.set("n", "<M-j>", "<C-w>j", { desc = "Go to the down window" })
+vim.keymap.set("n", "<M-k>", "<C-w>k", { desc = "Go to the up window" })
 
 vim.keymap.set("t", "<C-x>", "<C-\\><C-N>", { desc = "Switch to normal mode" })
 vim.keymap.set({"n", "t"}, "<M-t>", "<cmd>ToggleTerm direction=float<CR>", { desc = "Toggle float terminal" })
