@@ -185,13 +185,6 @@ return {
 		opts = {}
 	},
 	{
-		"abecodes/tabout.nvim",
-		event = 'InsertCharPre',
-		priority = 1000,
-		lazy = false,
-		opts = true
-	},
-	{
 		"saghen/blink.cmp",
 
 		version = "1.*",
